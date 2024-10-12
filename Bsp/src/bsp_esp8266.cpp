@@ -39,7 +39,7 @@ void InitWifiModule_Hardware(void)
 	if(wifi_t.power_on_login_tencent_cloud_flag ==0){
 	   wifi_t.power_on_login_tencent_cloud_flag=1;
 	   wifi_t.gTimer_power_first_link_tencent=0;
-	   at_send_data("AT+RESTORE\r\n", strlen("AT+RESTORE\r\n"));
+	   at_send_data((uint8_t *)"AT+RESTORE\r\n", strlen("AT+RESTORE\r\n"));
 
 	}
 	if(wifi_t.gTimer_power_first_link_tencent > 1 &&  wifi_t.power_on_login_tencent_cloud_flag==1 ){
@@ -63,7 +63,7 @@ void SmartPhone_TryToLink_TencentCloud(void)
 	if(wifi_t.power_on_login_tencent_cloud_flag==3){
 		wifi_t.power_on_login_tencent_cloud_flag++; //4
 		
-       HAL_UART_Transmit(&huart2, "AT+TCMQTTCONN=1,5000,240,0,1\r\n", strlen("AT+TCMQTTCONN=1,5000,240,0,1\r\n"), 0xffff);//开始连接
+       HAL_UART_Transmit(&huart2,(uint8_t *) "AT+TCMQTTCONN=1,5000,240,0,1\r\n", strlen("AT+TCMQTTCONN=1,5000,240,0,1\r\n"), 0xffff);//开始连接
 	   wifi_t.gTimer_power_first_link_tencent=0;
 	}
 	if(wifi_t.gTimer_power_first_link_tencent >3 &&  wifi_t.power_on_login_tencent_cloud_flag==4){
@@ -118,7 +118,7 @@ void ReConnect_Wifi_Net_ATReset_Hardware(void)
 		
 		// at_send_data("AT+RST\r\n", strlen("AT+RST\r\n"));
 		 if(wifi_t.gTimer_login_tencent_times > 0 ){
-		 	at_send_data("AT+RST\r\n", strlen("AT+RST\r\n"));//at_send_data("AT+RESTORE\r\n", strlen("AT+RESTORE\r\n"));
+		 	at_send_data((uint8_t*)"AT+RST\r\n", strlen("AT+RST\r\n"));//at_send_data("AT+RESTORE\r\n", strlen("AT+RESTORE\r\n"));
 		 	wifi_t.gTimer_login_tencent_times=0;
 	        wifi_t.link_tencent_step_counter=3;
 

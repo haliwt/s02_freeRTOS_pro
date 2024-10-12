@@ -641,7 +641,7 @@ static void auto_repeat_init_link_net(void)
 		//HAL_Delay(1000);
 		WIFI_IC_ENABLE();
 		//at_send_data("AT+RESTORE\r\n", strlen("AT+RESTORE\r\n"));
-		at_send_data("AT+RST\r\n", strlen("AT+RST\r\n"));
+		at_send_data((uint8_t *)"AT+RST\r\n", strlen("AT+RST\r\n"));
 		HAL_Delay(1000);
 }
 
