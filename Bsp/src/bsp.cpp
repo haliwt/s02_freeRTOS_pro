@@ -421,17 +421,13 @@ static void Process_Dynamical_Action(void)
 
      }
 
-   if(ptc_state() ==1){
-
-
+   if(ptc_state() ==1 && gctl_t.fan_warning ==0){
+   	
        Ptc_On();
        Disp_Dry_Icon();
-
-
-     }
+    }
     else{
 
-           
      Ptc_Off();
      Disp_Dry_Icon();
     }
@@ -679,6 +675,9 @@ static void power_on_init_function(void)
     gpro_t.set_temperature_value_success=0;
 
     wifi_t.set_wind_speed_value=0; //init 
+
+	gctl_t.ptc_warning =0; //WT.EDIT 2026.01.08
+	gctl_t.fan_warning =0;//WT.EDIT 2026.01.08
 
     //timig init
     gpro_t.gTimer_run_total=0;

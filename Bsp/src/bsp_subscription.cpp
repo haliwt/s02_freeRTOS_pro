@@ -875,18 +875,20 @@ void Json_Parse_Command_Fun(void)
                      
                  }
 
-                
-			     MqttData_Publis_SetFan(wind_total_value);
-        	     HAL_Delay(350);//
+                  if(wifi_link_net_state() ==1){
+				     MqttData_Publis_SetFan(wind_total_value);
+	        	     HAL_Delay(350);//
+                  }
     	   
           
 		       }
 			   else{
 				 wifi_t.set_wind_speed_value=0;
-
+			    if(wifi_link_net_state() ==1){
 			    MqttData_Publis_SetFan(wifi_t.set_wind_speed_value);
 				HAL_Delay(350);
 				//do seomthing 
+			    }
 
 
 			    }

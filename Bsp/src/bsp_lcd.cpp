@@ -636,7 +636,7 @@ static uint8_t Detecting_Fault_Code(void)
 void LCD_Fault_Numbers_Code(void)
 {
 
-
+  
  // display "E"
 
  TM1723_Write_Display_Data(0xC9,(lcdNumber5_Low_E[0]  + lcdNumber5_High_E[0] + DRY_Symbol ) & 0xffff); //numbers : '3' addr: 0xC2
@@ -656,6 +656,8 @@ void LCD_Fault_Numbers_Code(void)
   if(glcd_t.gTimer_error_times < 2){ //500ms
   	if(gctl_t.ptc_warning ==1 && gctl_t.fan_warning ==0){ //code is "02" ==1){ 
 
+	     gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
          //TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[1] + lcdNumber8_Low[1] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
          if(ultrasonic_state()==1){
         
@@ -671,7 +673,8 @@ void LCD_Fault_Numbers_Code(void)
 	else if(gctl_t.fan_warning ==1 && gctl_t.ptc_warning ==0){ //code is "02"){
          	
   	     //TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
-        
+         gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
         if(ultrasonic_state()==1){
          TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
         }
@@ -682,9 +685,6 @@ void LCD_Fault_Numbers_Code(void)
 
      }
      else if(gctl_t.ptc_warning ==1 && gctl_t.fan_warning ==1){ //code is "02" ==1){ 
-
-
-       
 
           if(ultrasonic_state()==1){
         
@@ -703,7 +703,9 @@ void LCD_Fault_Numbers_Code(void)
 
    if(gctl_t.ptc_warning ==1 && gctl_t.fan_warning ==0 ){ //code is "02" ==1){ 
         //TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[1] + lcdNumber8_Low[1] ) & 0xffff); //numbers : '2' addr: 0xC
-        if(ultrasonic_state()==1){
+         gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
+		if(ultrasonic_state()==1){
         
               TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[1] + lcdNumber8_Low[1] +BUG_Symbol) & 0xffff);
           }//numbers : '2' addr: 0xC
@@ -716,7 +718,9 @@ void LCD_Fault_Numbers_Code(void)
      }
      else if(gctl_t.fan_warning ==1 && gctl_t.ptc_warning ==0 ){ //code is "02"){
                
-        //TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2]) & 0xffff); //numbers : '2' addr: 0xC
+         gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
+	 //TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2]) & 0xffff); //numbers : '2' addr: 0xC
         if(ultrasonic_state()==1){
                 TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
             }
@@ -743,6 +747,8 @@ void LCD_Fault_Numbers_Code(void)
    	 
 
         //error : 02
+         gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
         if(ultrasonic_state()==1){
                 TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
             }
@@ -761,6 +767,8 @@ void LCD_Fault_Numbers_Code(void)
    else if(glcd_t.gTimer_error_times > 3){
       glcd_t.gTimer_error_times =0;
       if(gctl_t.ptc_warning ==1 && gctl_t.fan_warning ==0){ //code is "02" ==1){ 
+        gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
     	//TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[1] + lcdNumber8_Low[1] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
          if(ultrasonic_state()==1){
         
@@ -776,6 +784,8 @@ void LCD_Fault_Numbers_Code(void)
 
       }
 	 else if(gctl_t.fan_warning ==1 && gctl_t.ptc_warning ==0){ //code is "02"){
+	   gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
          	
   	    // TM1723_Write_Display_Data(0xCC,(lcdNumber8_High[2] + lcdNumber8_Low[2] +BUG_Symbol) & 0xffff); //numbers : '2' addr: 0xC
         if(ultrasonic_state()==1){
@@ -789,7 +799,8 @@ void LCD_Fault_Numbers_Code(void)
      }
      else if(gctl_t.ptc_warning ==1 && gctl_t.fan_warning ==1){ //code is "02" ==1){ 
 
-      
+            gctl_t.ptc_flag =0;//WT.EDIT 2026.01.08
+		 Ptc_Off();
 //         //err:01
 //          if(ultrasonic_state()==1){
 //        
@@ -1085,7 +1096,7 @@ void Disp_Dry_Icon(void)
 {
   
    if(gctl_t.ptc_warning ==0 && gctl_t.fan_warning ==0){
-
+        
         if(ptc_state()== 1){
         
                 //number '5' and 'ptc' icon
@@ -1100,11 +1111,12 @@ void Disp_Dry_Icon(void)
     }
     else{
 
-        if(gctl_t.ptc_warning ==1 && gctl_t.ptc_warning ==0){
+        if(gctl_t.fan_warning ==1 && gctl_t.ptc_warning ==0){
 
-        
-           LCD_Fault_Numbers_Code();
-            if(ptc_state()== 1){
+            Ptc_Off();//WT.EDIT 2026.01.08
+			gctl_t.ptc_flag =0;
+           	LCD_Fault_Numbers_Code();
+            if(gctl_t.ptc_flag == 1){
         
                 //number '5' and 'ptc' icon
                 //TM1723_Write_Display_Data(0xC9,(0x01+lcdNumber5_High[glcd_t.number5_high] + lcdNumber5_Low[glcd_t.number5_low]  ) & 0xffff); 

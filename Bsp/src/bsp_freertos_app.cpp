@@ -343,8 +343,11 @@ static void vTaskStart(void *pvParameters)
               Record_WorksOr_Timer_Timing_DonotDisp_Handler();
               
               key_add_dec_set_temp_value_fun();
+			  
               key_mode_be_pressed_send_data_wifi();
+			  
               backlight_on_off_state();
+			  
               Display_WorksTimingr_Handler(gkey_t.key_mode);//disp_works_or_timer_timing_fun();
               link_wifi_net_state(gkey_t.wifi_led_fast_blink_flag);//bsp_Idle();
               mainboard_active_handler();

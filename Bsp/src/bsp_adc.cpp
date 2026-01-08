@@ -79,7 +79,7 @@ void Get_PTC_Temperature_Voltage(uint32_t channel,uint8_t times)
 
 	if(ptc_temp_voltage < 373 || ptc_temp_voltage ==373){ //87 degree
   
-	    gctl_t.plasma_flag = 0; //turn off
+	    gctl_t.ptc_flag =0;
 	    Ptc_Off(); //turn off
 
         gctl_t.ptc_warning = 1;
@@ -170,8 +170,9 @@ void Get_Fan_Adc_Fun(uint32_t channel,uint8_t times)
 	          
 		if(detect_error_times >0){
 			detect_error_times=0;
-		 gctl_t.fan_warning = 1;
-
+		 	gctl_t.fan_warning = 1;
+           Ptc_Off();//WT.EDIT 2026.01.08
+          gctl_t.ptc_flag =0;
 		  Buzzer_Fan_Error_Sound();
 
            wifi_t.set_wind_speed_value = 2;

@@ -96,7 +96,7 @@ void WIFI_Process_Handler(void)
             power_on_det_net++;
             counter++;
 
-        if(wifi_link_net_state()==1  ){
+        if(wifi_link_net_state()==1){
              power_on_det_net++;
 
             MqttData_Publish_SetOpen(0);  
@@ -263,7 +263,7 @@ static void RunWifi_Command_Handler(void)
 
 	   if( wifi_t.gTimer_publish_dht11 >12){
 
-	      Subscriber_Data_FromCloud_Handler();
+	     Subscriber_Data_FromCloud_Handler();
 		 wifi_t.gTimer_publish_dht11=0;
 	     wifi_t.gTimer_get_beijing_time =0;
 	     wifi_t.get_rx_auto_repeat_net_enable=0;

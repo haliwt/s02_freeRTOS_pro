@@ -372,7 +372,8 @@ void Display_WorksTimingr_Handler(uint8_t sel_item)
 
         }
         else{
-            
+          Ptc_Off();//WT.EDIT 2026.01.08
+          gctl_t.ptc_flag =0;
           LCD_Fault_Numbers_Code();
 
         }
@@ -406,7 +407,8 @@ void Display_WorksTimingr_Handler(uint8_t sel_item)
             }
        }
         else{
-
+            Ptc_Off();//WT.EDIT 2026.01.08
+            gctl_t.ptc_flag =0;
             LCD_Fault_Numbers_Code();
 
         }
